@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式图片测试 - 直接点击事件</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .iim-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .iim-image:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .note {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>交互式图片测试 - 直接点击事件</h1>
+    
+    <div class="note">
+        <strong>注意：</strong> 如果点击区域不准确，可能需要调整JavaScript中的坐标转换逻辑。可以尝试注释掉翻转Y轴坐标的代码行。
+    </div>
+    
+    <img src="https://picsum.photos/seed/test123/800/600.jpg" alt="Interactive Image" class="iim-image" 
+         id="iim-image-test"
+         width="800" height="600"
+         style="max-width: 100%; height: auto; width: 100%; cursor: pointer;"
+         data-zones='[{"id":1,"coordinates":"100,100,200,100,200,200,100,200","post_id":456,"post_url":"https://example.com/article1","zone_name":"测试区域1","shape_type":"polygon"},{"id":2,"coordinates":"300,150,400,150,400,250,300,250","post_id":0,"post_url":"","zone_name":"测试区域2","shape_type":"polygon"}]'
+         data-no-zones-message="此图片尚未定义交互区域"
+         data-no-link-message="此区域未关联文章" />
+    
+    <p>说明：</p>
+    <ul>
+        <li>点击左侧方形区域（100,100 到 200,200）应该会跳转到新窗口打开文章链接</li>
+        <li>点击右侧方形区域（300,150 到 400,250）应该会显示"此区域未关联文章"的提示</li>
+        <li>点击图片其他区域应该不会触发任何事件</li>
+        <li>图片应该占满容器宽度，高度自动调整</li>
+        <li>没有div包装，只有图片本身</li>
+    </ul>
+
+    <script>
+        /**
+         * 交互式图片脚本
+         * 处理图片点击事件，根据点击位置判断是否在区域内，并执行相应操作
+         */
+        jQuery(document).ready(function($) {
+            $('.iim-image').on('click', function(e) {
+                var $img = $(this);
+                var zones = $img.data('zones');
+                
+                // 如果没有区域数据，显示提示
+                if (!zones || zones.length === 0) {
+                    alert($img.data('no-zones-message'));
+                    return;
+                }
+                
+                // 获取点击位置相对于图片的坐标
+                var imgOffset = $img.offset();
+                var clickX = e.pageX - imgOffset.left;
+                var clickY = e.pageY - imgOffset.top;
+                
+                // 获取图片的实际显示尺寸
+                var displayWidth = $img.width();
+                var displayHeight = $img.height();
+                
+                // 获取图片的原始尺寸
+                var originalWidth = $img.attr('width');
+                var originalHeight = $img.attr('height');
+                
+                // 计算缩放比例
+                var scaleX = originalWidth / displayWidth;
+                var scaleY = originalHeight / displayHeight;
+                
+                // 将点击位置转换为原始图片坐标
+                var originalX = clickX * scaleX;
+                var originalY = clickY * scaleY;
+                
+                // 翻转Y轴坐标，因为图像坐标系统通常从上到下，而我们可能需要从下到上
+                // 如果点击区域不准确，可以尝试注释掉下面这行代码
+                originalY = originalHeight - originalY;
+                
+                // 检查点击位置是否在任何区域内
+                var clickedZone = null;
+                for (var i = 0; i < zones.length; i++) {
+                    var zone = zones[i];
+                    if (isPointInPolygon(originalX, originalY, zone.coordinates)) {
+                        clickedZone = zone;
+                        break;
+                    }
+                }
+                
+                // 如果点击在区域内
+                if (clickedZone) {
+                    if (clickedZone.post_url) {
+                        // 打开文章链接
+                        window.open(clickedZone.post_url, '_blank');
+                    } else {
+                        // 显示未关联文章的提示
+                        alert($img.data('no-link-message'));
+                    }
+                }
+            });
+            
+            /**
+             * 判断点是否在多边形内
+             * @param {number} x 点的X坐标
+             * @param {number} y 点的Y坐标
+             * @param {string} coordinates 多边形坐标，格式为 "x1,y1,x2,y2,..."
+             * @return {boolean} 是否在多边形内
+             */
+            function isPointInPolygon(x, y, coordinates) {
+                if (!coordinates) return false;
+                
+                // 解析坐标字符串
+                var coords = coordinates.split(',').map(Number);
+                if (coords.length < 6 || coords.length % 2 !== 0) return false; // 至少需要3个点
+                
+                var points = [];
+                for (var i = 0; i < coords.length; i += 2) {
+                    points.push({x: coords[i], y: coords[i + 1]});
+                }
+                
+                // 使用射线法判断点是否在多边形内
+                var inside = false;
+                for (var i = 0, j = points.length - 1; i < points.length; j = i++) {
+                    var xi = points[i].x, yi = points[i].y;
+                    var xj = points[j].x, yj = points[j].y;
+                    
+                    var intersect = ((yi > y) != (yj > y))
+                        && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+                    if (intersect) inside = !inside;
+                }
+                
+                return inside;
+            }
+        });
+    </script>
+</body>
+</html>

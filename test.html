@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式图片测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .iim-container {
+            margin: 20px 0;
+            position: relative;
+            width: 100%;
+        }
+        
+        .iim-image-wrapper {
+            position: relative;
+            width: 100%;
+            display: inline-block;
+        }
+        
+        .iim-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .iim-image:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .iim-no-zones {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.8);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>交互式图片测试</h1>
+    
+    <div class="iim-container" id="iim-container-test" data-image-id="123">
+        <div class="iim-image-wrapper" style="width: 100%; position: relative;">
+            <img src="https://picsum.photos/seed/test123/800/600.jpg" alt="Interactive Image" class="iim-image" 
+                 width="800" height="600"
+                 usemap="#iim-container-test-map"
+                 style="max-width: 100%; height: auto;">
+            
+            <map name="iim-container-test-map">
+                <area 
+                    shape="poly" 
+                    coords="100,100,200,100,200,200,100,200" 
+                    data-zone-id="1"
+                    data-post-id="456"
+                    data-zone-name="测试区域1"
+                    data-shape-type="polygon"
+                    href="https://example.com/article1" 
+                    target="_blank"
+                    alt="测试区域1"
+                    title="测试区域1"
+                />
+                <area 
+                    shape="poly" 
+                    coords="300,150,400,150,400,250,300,250" 
+                    data-zone-id="2"
+                    data-post-id="0"
+                    data-zone-name="测试区域2"
+                    data-shape-type="polygon"
+                    href="javascript:void(0);" 
+                    onclick="alert('此区域未关联文章'); return false;"
+                    alt="测试区域2"
+                    title="测试区域2"
+                />
+            </map>
+        </div>
+    </div>
+    
+    <p>说明：</p>
+    <ul>
+        <li>点击左侧方形区域应该会跳转到新窗口打开文章链接</li>
+        <li>点击右侧方形区域应该会显示"此区域未关联文章"的提示</li>
+        <li>图片应该占满容器宽度，高度自动调整</li>
+        <li>没有缩放功能，只有基本的点击交互</li>
+    </ul>
+</body>
+</html>

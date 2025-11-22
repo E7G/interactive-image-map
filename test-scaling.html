@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式图片缩放测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-container {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        .controls {
+            margin-bottom: 15px;
+        }
+        
+        .controls button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .controls button:hover {
+            background: #0069d9;
+        }
+        
+        .size-display {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .test-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            display: block;
+        }
+        
+        .area-debug {
+            position: absolute;
+            border: 1px solid red;
+            background-color: rgba(255, 0, 0, 0.2);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>交互式图片缩放测试</h1>
+    
+    <div class="test-container">
+        <h2>测试1: 基本缩放功能</h2>
+        <div class="controls">
+            <button onclick="resizeImage(50)">50%宽度</button>
+            <button onclick="resizeImage(75)">75%宽度</button>
+            <button onclick="resizeImage(100)">100%宽度</button>
+            <button onclick="resizeImage(125)">125%宽度</button>
+            <button onclick="resizeImage(150)">150%宽度</button>
+        </div>
+        <div class="size-display" id="size-display">当前尺寸: 计算中...</div>
+        <div style="position: relative;">
+            <img id="test-image" class="test-image" src="https://picsum.photos/seed/test123/800/600.jpg" alt="测试图片" width="800" height="600">
+            <div id="area-debug" class="area-debug" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>测试2: 区域坐标缩放</h2>
+        <p>原始坐标: 200,150, 400,150, 400,300, 200,300 (矩形)</p>
+        <div class="size-display" id="scaled-coords">缩放后坐标: 计算中...</div>
+        <div class="controls">
+            <button onclick="testAreaScaling(50)">50%宽度</button>
+            <button onclick="testAreaScaling(75)">75%宽度</button>
+            <button onclick="testAreaScaling(100)">100%宽度</button>
+            <button onclick="testAreaScaling(125)">125%宽度</button>
+            <button onclick="testAreaScaling(150)">150%宽度</button>
+        </div>
+    </div>
+    
+    <script>
+        // 原始图片尺寸
+        const originalWidth = 800;
+        const originalHeight = 600;
+        
+        // 原始区域坐标
+        const originalCoords = [200, 150, 400, 150, 400, 300, 200, 300];
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSizeDisplay();
+            updateScaledCoords(100);
+        });
+        
+        // 调整图片大小
+        function resizeImage(percentage) {
+            const img = document.getElementById('test-image');
+            const newWidth = (originalWidth * percentage / 100) + 'px';
+            img.style.width = newWidth;
+            updateSizeDisplay();
+            updateScaledCoords(percentage);
+            updateDebugArea(percentage);
+        }
+        
+        // 更新尺寸显示
+        function updateSizeDisplay() {
+            const img = document.getElementById('test-image');
+            const currentWidth = img.clientWidth;
+            const currentHeight = img.clientHeight;
+            const scaleX = currentWidth / originalWidth;
+            const scaleY = currentHeight / originalHeight;
+            
+            document.getElementById('size-display').innerHTML = 
+                `当前尺寸: ${currentWidth}x${currentHeight}px (缩放比例: ${scaleX.toFixed(2)}x, ${scaleY.toFixed(2)}y)`;
+        }
+        
+        // 测试区域坐标缩放
+        function testAreaScaling(percentage) {
+            updateScaledCoords(percentage);
+            updateDebugArea(percentage);
+        }
+        
+        // 更新缩放后坐标显示
+        function updateScaledCoords(percentage) {
+            const scaleX = percentage / 100;
+            const scaleY = percentage / 100;
+            
+            const scaledCoords = [];
+            for (let i = 0; i < originalCoords.length; i++) {
+                const coord = originalCoords[i];
+                if (i % 2 === 0) {
+                    // X坐标
+                    scaledCoords.push(Math.round(coord * scaleX));
+                } else {
+                    // Y坐标
+                    scaledCoords.push(Math.round(coord * scaleY));
+                }
+            }
+            
+            document.getElementById('scaled-coords').innerHTML = 
+                `缩放后坐标: ${scaledCoords.join(', ')} (缩放比例: ${scaleX}x, ${scaleY}y)`;
+        }
+        
+        // 更新调试区域
+        function updateDebugArea(percentage) {
+            const img = document.getElementById('test-image');
+            const debugArea = document.getElementById('area-debug');
+            
+            const scaleX = percentage / 100;
+            const scaleY = percentage / 100;
+            
+            // 计算缩放后的坐标
+            const scaledCoords = [];
+            for (let i = 0; i < originalCoords.length; i++) {
+                const coord = originalCoords[i];
+                if (i % 2 === 0) {
+                    // X坐标
+                    scaledCoords.push(Math.round(coord * scaleX));
+                } else {
+                    // Y坐标
+                    scaledCoords.push(Math.round(coord * scaleY));
+                }
+            }
+            
+            // 找到最小和最大的X, Y值来创建边界框
+            let minX = scaledCoords[0], maxX = scaledCoords[0];
+            let minY = scaledCoords[1], maxY = scaledCoords[1];
+            
+            for (let i = 0; i < scaledCoords.length; i += 2) {
+                minX = Math.min(minX, scaledCoords[i]);
+                maxX = Math.max(maxX, scaledCoords[i]);
+                minY = Math.min(minY, scaledCoords[i+1]);
+                maxY = Math.max(maxY, scaledCoords[i+1]);
+            }
+            
+            // 设置调试区域的位置和大小
+            debugArea.style.left = minX + 'px';
+            debugArea.style.top = minY + 'px';
+            debugArea.style.width = (maxX - minX) + 'px';
+            debugArea.style.height = (maxY - minY) + 'px';
+            debugArea.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

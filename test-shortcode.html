@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>交互式图片测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 40px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .shortcode-example {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin-bottom: 15px;
+        }
+        .instructions {
+            background: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            padding: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>交互式图片插件测试页面</h1>
+    
+    <div class="instructions">
+        <p><strong>使用说明：</strong></p>
+        <ol>
+            <li>在WordPress后台创建一个新页面或文章</li>
+            <li>在内容编辑器中添加以下shortcode</li>
+            <li>将图片ID替换为您实际上传的图片ID</li>
+            <li>发布页面并查看效果</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>基本用法</h2>
+        <p>使用图片ID显示交互式图片：</p>
+        <div class="shortcode-example">[interactive_image id="123"]</div>
+        <p>将123替换为您要使用的图片ID。</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>自定义尺寸</h2>
+        <p>可以指定图片的宽度和高度：</p>
+        <div class="shortcode-example">[interactive_image id="123" width="600" height="400"]</div>
+        <p>或者使用百分比：</p>
+        <div class="shortcode-example">[interactive_image id="123" width="100%" height="auto"]</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>如何获取图片ID</h2>
+        <p>获取图片ID的几种方法：</p>
+        <ol>
+            <li>在WordPress媒体库中，点击图片，URL中的数字就是图片ID</li>
+            <li>在文章编辑器中插入图片，切换到文本模式，查看图片的ID</li>
+            <li>使用PHP代码：`$attachment_id = get_attachment_id_from_url('图片URL');`</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>如何创建交互式图片文章</h2>
+        <p>创建一个可以直接作为文章显示的交互式图片：</p>
+        <ol>
+            <li>在WordPress后台，点击"交互式图片" -> "添加新项"</li>
+            <li>设置标题</li>
+            <li>设置特色图片（这将是您的交互式图片）</li>
+            <li>在"交互区域设置"中，点击图片上的不同区域，创建可点击的区域</li>
+            <li>为每个区域关联相应的文章</li>
+            <li>发布文章</li>
+        </ol>
+        <p>发布后，您可以直接访问这篇文章，它将显示为交互式图片。</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>故障排除</h2>
+        <p>如果shortcode不显示，请检查：</p>
+        <ul>
+            <li>图片ID是否正确</li>
+            <li>图片是否存在</li>
+            <li>是否已为图片创建了交互区域</li>
+            <li>浏览器控制台是否有错误信息</li>
+        </ul>
+    </div>
+</body>
+</html>

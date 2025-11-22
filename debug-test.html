@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Image Map Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .debug-info {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .highlight {
+            background-color: #ffffcc;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Interactive Image Map 调试测试</h1>
+    
+    <div class="test-section">
+        <h2>如何启用调试模式</h2>
+        <p>有两种方式可以启用调试模式来显示热点区域：</p>
+        
+        <h3>方式一：使用URL参数</h3>
+        <p>在页面URL后面添加参数 <span class="highlight">?iim_debug=1</span> 或 <span class="highlight">&iim_debug=1</span></p>
+        <p>例如：<code>https://yoursite.com/your-page/?iim_debug=1</code></p>
+        
+        <h3>方式二：使用调试按钮</h3>
+        <p>如果你是管理员，在热点图片左上角会显示一个"调试模式"按钮，点击即可切换调试模式。</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>调试模式功能</h2>
+        <p>启用调试模式后，你将看到：</p>
+        <ul>
+            <li>所有热点区域以红色半透明覆盖层显示</li>
+            <li>每个区域上方显示区域名称</li>
+            <li>右上角显示调试信息面板，包含：
+                <ul>
+                    <li>图片ID</li>
+                    <li>区域数量</li>
+                    <li>图片显示尺寸</li>
+                    <li>图片原始尺寸</li>
+                </ul>
+            </li>
+            <li>浏览器控制台输出详细调试信息</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试步骤</h2>
+        <ol>
+            <li>在WordPress页面或文章中插入shortcode：<code>[interactive_image id="图片ID" trigger="click"]</code></li>
+            <li>确保指定的图片ID在WordPress媒体库中存在</li>
+            <li>确保该图片在数据库表 <code>wp_iim_zones</code> 中有区域数据</li>
+            <li>访问包含shortcode的页面</li>
+            <li>使用上述任一方式启用调试模式</li>
+            <li>查看热点区域是否正确显示</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>常见问题排查</h2>
+        <div class="debug-info">
+1. 看不到热点区域：
+   - 检查数据库表 wp_iim_zones 中是否有对应图片ID的数据
+   - SQL查询：SELECT * FROM wp_iim_zones WHERE image_id = [你的图片ID];
+   
+2. 看不到调试按钮：
+   - 确保你已登录WordPress管理员账户
+   - 确保当前用户有 'manage_options' 权限
+   
+3. 调试模式不生效：
+   - 检查浏览器控制台是否有JavaScript错误
+   - 确保hotspots.js文件正确加载
+   - 尝试清除浏览器缓存并刷新页面
+   
+4. 热点区域位置不正确：
+   - 检查图片坐标是否正确
+   - 查看调试信息面板中的缩放比例
+   - 确认图片尺寸与原始尺寸的比例关系
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>数据库查询示例</h2>
+        <p>你可以使用以下SQL查询检查区域数据：</p>
+        <div class="debug-info">
+-- 查看所有区域数据
+SELECT * FROM wp_iim_zones;
+
+-- 查看特定图片的区域数据
+SELECT * FROM wp_iim_zones WHERE image_id = 1;
+
+-- 查看区域数量
+SELECT COUNT(*) FROM wp_iim_zones WHERE image_id = 1;
+        </div>
+    </div>
+</body>
+</html>

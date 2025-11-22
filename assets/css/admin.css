@@ -1,0 +1,186 @@
+/* 交互式图片管理界面样式 */
+
+.iim-admin-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.iim-image-editor {
+    flex: 1;
+    min-width: 500px;
+}
+
+.iim-image-wrapper {
+    position: relative;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    background: #f9f9f9;
+}
+
+.iim-image-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+#iim-zones-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.iim-zone {
+    fill: rgba(255, 0, 0, 0.3);
+    stroke: red;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iim-zone:hover {
+    fill: rgba(255, 0, 0, 0.5);
+    stroke-width: 3;
+}
+
+.iim-temp-zone {
+    fill: rgba(0, 255, 0, 0.3);
+    stroke: green;
+    stroke-width: 2;
+}
+
+.iim-temp-point {
+    fill: green;
+}
+
+.iim-zones-manager {
+    flex: 0 0 300px;
+}
+
+.iim-zone-tools {
+    margin-bottom: 15px;
+}
+
+.iim-zone-tools .button {
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+#iim-zones-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+.iim-zone-item {
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iim-zone-item:hover {
+    background: #f0f0f0;
+    border-color: #0073aa;
+}
+
+.iim-zone-editor {
+    flex: 1;
+    min-width: 300px;
+    margin-top: 20px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.iim-zone-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    user-select: none;
+}
+
+.iim-zone-editor-header:hover {
+    background: #f5f5f5;
+}
+
+.iim-zone-editor-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.iim-toggle-icon {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.iim-zone-editor-header.collapsed .iim-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.iim-zone-editor-content {
+    padding: 15px;
+}
+
+.iim-form-field {
+    margin-bottom: 15px;
+}
+
+.iim-form-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.iim-form-field input,
+.iim-form-field select {
+    width: 100%;
+}
+
+.iim-form-actions {
+    margin-top: 20px;
+}
+
+.iim-form-actions .button {
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+#iim-drawing-hint {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1000;
+    max-width: 300px;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 1024px) {
+    .iim-admin-container {
+        flex-direction: column;
+    }
+    
+    .iim-image-editor,
+    .iim-zones-manager,
+    .iim-zone-editor {
+        min-width: 100%;
+        flex: 1;
+    }
+}

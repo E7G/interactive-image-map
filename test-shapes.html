@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多种形状测试 - Interactive Image Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .map-container {
+            height: 500px;
+            width: 100%;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+        }
+        
+        .controls button {
+            padding: 8px 16px;
+            margin-right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .controls button:hover {
+            background-color: #45a049;
+        }
+        
+        .info {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        
+        .shape-list {
+            margin-top: 20px;
+        }
+        
+        .shape-item {
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        
+        .shape-type {
+            font-weight: bold;
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>多种形状测试 - Interactive Image Map</h1>
+        
+        <div class="info">
+            <p>此页面用于测试Leaflet.Draw插件的多种形状绘制功能，包括多边形、折线、圆形和矩形。</p>
+        </div>
+        
+        <div class="controls">
+            <button id="clear-all">清除所有形状</button>
+            <button id="export-data">导出数据</button>
+        </div>
+        
+        <div id="map" class="map-container"></div>
+        
+        <div class="shape-list">
+            <h2>已绘制的形状</h2>
+            <div id="shape-list-content">
+                <p>尚未绘制任何形状</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化地图
+            var map = L.map('map').setView([51.505, -0.09], 13);
+            
+            // 添加瓦片图层
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // 创建图层组
+            var drawnItems = new L.FeatureGroup();
+            map.addLayer(drawnItems);
+            
+            // 添加绘制控制器
+            var drawControl = new L.Control.Draw({
+                position: 'topright',
+                draw: {
+                    polygon: {
+                        allowIntersection: false,
+                        drawError: {
+                            color: '#e1e100',
+                            message: '<strong>错误:</strong> 形状边缘不能交叉!'
+                        },
+                        shapeOptions: {
+                            color: '#97009c'
+                        }
+                    },
+                    polyline: {
+                        shapeOptions: {
+                            color: '#f357a1',
+                            weight: 5
+                        }
+                    },
+                    circle: {
+                        shapeOptions: {
+                            color: '#f2d77a'
+                        }
+                    },
+                    rectangle: {
+                        shapeOptions: {
+                            color: '#3388ff'
+                        }
+                    },
+                    marker: false,
+                    circlemarker: false
+                },
+                edit: {
+                    featureGroup: drawnItems,
+                    remove: true
+                }
+            });
+            map.addControl(drawControl);
+            
+            // 形状数据存储
+            var shapes = [];
+            
+            // 更新形状列表
+            function updateShapeList() {
+                var listContent = document.getElementById('shape-list-content');
+                
+                if (shapes.length === 0) {
+                    listContent.innerHTML = '<p>尚未绘制任何形状</p>';
+                    return;
+                }
+                
+                var html = '';
+                shapes.forEach(function(shape, index) {
+                    var shapeType = shape.type;
+                    var typeName = '';
+                    
+                    switch (shapeType) {
+                        case 'polygon':
+                            typeName = '多边形';
+                            break;
+                        case 'polyline':
+                            typeName = '折线';
+                            break;
+                        case 'circle':
+                            typeName = '圆形';
+                            break;
+                        case 'rectangle':
+                            typeName = '矩形';
+                            break;
+                        default:
+                            typeName = '未知形状';
+                    }
+                    
+                    html += '<div class="shape-item">';
+                    html += '<span class="shape-type">' + typeName + '</span>';
+                    html += ' - 坐标点数: ' + shape.coordinates.length;
+                    html += '</div>';
+                });
+                
+                listContent.innerHTML = html;
+            }
+            
+            // 处理形状创建
+            map.on(L.Draw.Event.CREATED, function (e) {
+                var type = e.layerType;
+                var layer = e.layer;
+                
+                // 获取坐标
+                var coordinates = [];
+                
+                switch (type) {
+                    case 'polygon':
+                        coordinates = layer.getLatLngs()[0].map(function(latlng) {
+                            return {lat: latlng.lat, lng: latlng.lng};
+                        });
+                        break;
+                    case 'polyline':
+                        coordinates = layer.getLatLngs().map(function(latlng) {
+                            return {lat: latlng.lat, lng: latlng.lng};
+                        });
+                        break;
+                    case 'circle':
+                        var center = layer.getLatLng();
+                        var radius = layer.getRadius();
+                        coordinates = [
+                            {lat: center.lat, lng: center.lng},
+                            {lat: center.lat, lng: center.lng + radius * 0.00001} // 模拟边缘点
+                        ];
+                        break;
+                    case 'rectangle':
+                        var bounds = layer.getBounds();
+                        coordinates = [
+                            {lat: bounds.getSouthWest().lat, lng: bounds.getSouthWest().lng},
+                            {lat: bounds.getNorthEast().lat, lng: bounds.getNorthEast().lng}
+                        ];
+                        break;
+                }
+                
+                // 保存形状数据
+                shapes.push({
+                    type: type,
+                    coordinates: coordinates,
+                    layer: layer
+                });
+                
+                // 添加到图层组
+                drawnItems.addLayer(layer);
+                
+                // 更新形状列表
+                updateShapeList();
+            });
+            
+            // 处理形状删除
+            map.on(L.Draw.Event.DELETED, function (e) {
+                var layers = e.layers;
+                layers.eachLayer(function (layer) {
+                    // 从形状数组中删除
+                    shapes = shapes.filter(function(shape) {
+                        return shape.layer !== layer;
+                    });
+                });
+                
+                // 更新形状列表
+                updateShapeList();
+            });
+            
+            // 清除所有形状
+            document.getElementById('clear-all').addEventListener('click', function() {
+                drawnItems.clearLayers();
+                shapes = [];
+                updateShapeList();
+            });
+            
+            // 导出数据
+            document.getElementById('export-data').addEventListener('click', function() {
+                if (shapes.length === 0) {
+                    alert('没有可导出的数据');
+                    return;
+                }
+                
+                var exportData = shapes.map(function(shape) {
+                    return {
+                        type: shape.type,
+                        coordinates: shape.coordinates
+                    };
+                });
+                
+                var dataStr = JSON.stringify(exportData, null, 2);
+                var dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                var exportFileDefaultName = 'shapes_data.json';
+                
+                var linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+            });
+        });
+    </script>
+</body>
+</html>

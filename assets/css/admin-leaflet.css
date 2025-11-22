@@ -1,0 +1,671 @@
+/* IIM Admin Leaflet 样式 */
+
+/* 主容器样式 */
+.iim-admin-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 图片编辑器容器 */
+#iim-image-editor {
+    position: relative;
+    margin-bottom: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Leaflet地图容器 */
+#iim-leaflet-map {
+    position: relative;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    max-height: 500px;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+#iim-leaflet-map:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* 区域多边形样式 */
+.iim-zone-polygon {
+    cursor: pointer;
+}
+
+/* 区域标签样式 */
+.iim-zone-label {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* 区域编辑器样式 */
+#iim-zone-editor {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0;
+    margin-top: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+#iim-zone-editor-toggle {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 0;
+    transition: background-color 0.2s ease;
+}
+
+#iim-zone-editor-toggle:hover {
+    background: #f0f2f5;
+}
+
+#iim-zone-editor-toggle h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.iim-zone-editor-content {
+    padding: 20px;
+}
+
+.iim-zone-editor-content.hidden {
+    display: none;
+}
+
+/* 表单字段样式 */
+.iim-form-field {
+    margin-bottom: 20px;
+}
+
+.iim-form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #23282d;
+    font-size: 14px;
+}
+
+.iim-form-field input,
+.iim-form-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background-color: #fff;
+}
+
+.iim-form-field input:focus,
+.iim-form-field select:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 2px rgba(0, 115, 170, 0.2);
+    outline: none;
+}
+
+/* 表单操作按钮 */
+.iim-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.iim-form-actions .button {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.iim-form-actions .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* 区域列表样式 */
+#iim-zones-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+/* 空列表样式 */
+.iim-empty-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    text-align: center;
+    color: #666;
+    background: #fff;
+    border-radius: 4px;
+    border: 1px dashed #ddd;
+    margin: 0;
+}
+
+.iim-empty-list-icon {
+    margin-bottom: 15px;
+    font-size: 36px;
+    color: #bbb;
+}
+
+.iim-empty-list-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.iim-empty-list-hint {
+    font-size: 14px;
+    color: #888;
+}
+
+.iim-zone-item {
+    padding: 8px;
+    margin-bottom: 5px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.iim-zone-item:hover {
+    background-color: #f0f0f0;
+}
+
+.iim-zone-item.active {
+    background-color: #e7f3ff;
+    border-left: 4px solid #0073aa;
+}
+
+.iim-zone-item:last-child {
+    margin-bottom: 0;
+}
+
+/* 按钮样式 */
+.iim-button {
+    background: #0073aa;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.iim-button:hover {
+    background: #006799;
+}
+
+.iim-button-secondary {
+    background: #666;
+}
+
+.iim-button-secondary:hover {
+    background: #555;
+}
+
+.iim-button-danger {
+    background: #dc3545;
+}
+
+.iim-button-danger:hover {
+    background: #c82333;
+}
+
+/* 表单样式 */
+.iim-form-group {
+    margin-bottom: 15px;
+}
+
+.iim-form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.iim-form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.iim-form-control:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 2px rgba(0, 115, 170, 0.25);
+    outline: none;
+}
+
+/* 绘制提示样式 */
+#iim-drawing-hint {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1000;
+    max-width: 300px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* 图片编辑器样式 */
+#iim-image-editor {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* 无图片提示样式 */
+#iim-no-image-message {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    margin-bottom: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+#iim-no-image-message:hover {
+    border-color: #0073aa;
+    background: #f8f9fa;
+}
+
+#iim-no-image-message p {
+    margin: 0 0 20px;
+    color: #666;
+    font-size: 16px;
+}
+
+#iim-no-image-message .button {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#iim-no-image-message .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* 通知样式 */
+.iim-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.iim-notification.show {
+    transform: translateX(0);
+}
+
+.iim-notification-success {
+    background-color: #46b450;
+}
+
+.iim-notification-error {
+    background-color: #dc3232;
+}
+
+.iim-notification-warning {
+    background-color: #ffb900;
+    color: #23282d;
+}
+
+.iim-notification-info {
+    background-color: #00a0d2;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .iim-admin-container {
+        gap: 15px;
+    }
+    
+    #iim-leaflet-map {
+        max-height: 450px;
+    }
+    
+    #iim-zones-list {
+        max-height: 200px;
+    }
+}
+
+@media (max-width: 992px) {
+    .iim-admin-container {
+        gap: 10px;
+    }
+    
+    #iim-leaflet-map {
+        max-height: 400px;
+    }
+    
+    #iim-zones-manager {
+        padding: 15px;
+    }
+    
+    .iim-zone-tools {
+        gap: 8px;
+    }
+    
+    .iim-zone-tools .button {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    
+    .iim-zone-editor-content {
+        padding: 15px;
+    }
+    
+    .iim-form-field {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .iim-admin-container {
+        gap: 8px;
+    }
+    
+    #iim-leaflet-map {
+        max-height: 350px;
+    }
+    
+    #iim-zones-manager {
+        padding: 12px;
+    }
+    
+    #iim-zones-manager h3 {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+    
+    .iim-zone-tools {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .iim-zone-tools .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    #iim-zones-list {
+        max-height: 180px;
+    }
+    
+    .iim-zone-item {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .iim-zone-item-actions {
+        align-self: flex-end;
+    }
+    
+    .iim-zone-editor-content {
+        padding: 12px;
+    }
+    
+    .iim-form-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .iim-form-actions .button {
+        width: 100%;
+    }
+    
+    #iim-no-image-message {
+        padding: 40px 15px;
+    }
+}
+
+/* 区域管理器样式 */
+#iim-zones-manager {
+    margin-top: 0;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+}
+
+#iim-zones-manager h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #23282d;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 区域工具栏 */
+.iim-zone-tools {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.iim-zone-tools .button {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.iim-zone-tools .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* 区域列表样式 */
+#iim-zones-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0;
+    background: #fff;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+#iim-zones-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+#iim-zones-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+#iim-zones-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+#iim-zones-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+.iim-zone-item {
+    padding: 12px 15px;
+    margin-bottom: 0;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.iim-zone-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.iim-zone-item:hover {
+    background-color: #f8f9fa;
+}
+
+.iim-zone-item.active {
+    background-color: #e7f3ff;
+    border-left: 4px solid #0073aa;
+}
+
+.iim-zone-item-info {
+    flex: 1;
+}
+
+.iim-zone-item-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #23282d;
+}
+
+.iim-zone-item-details {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    gap: 10px;
+}
+
+.iim-zone-item-shape {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f0f0f0;
+    border-radius: 3px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.iim-zone-item-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.iim-zone-item-action {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    color: #666;
+    transition: all 0.2s ease;
+}
+
+.iim-zone-item-action:hover {
+    background: #f0f0f0;
+    color: #23282d;
+}
+
+.iim-zone-item-action.delete:hover {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+/* Shortcode样式 */
+.iim-shortcode-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.iim-shortcode-input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.iim-copy-shortcode {
+    background: #666;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.iim-copy-shortcode:hover {
+    background: #555;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #iim-zone-editor {
+        padding: 10px;
+    }
+    
+    .iim-shortcode-container {
+        flex-direction: column;
+    }
+    
+    .iim-shortcode-input {
+        border-radius: 4px;
+        margin-bottom: 5px;
+    }
+    
+    .iim-copy-shortcode {
+        border-radius: 4px;
+        width: 100%;
+    }
+}

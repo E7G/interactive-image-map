@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>交互式图片管理功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #23282d;
+        }
+        .feature-box {
+            background: #f9f9f9;
+            border-left: 4px solid #0073aa;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .code-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .step {
+            margin-bottom: 15px;
+        }
+        .step-number {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background: #0073aa;
+            color: white;
+            text-align: center;
+            line-height: 25px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .success {
+            color: #46b450;
+        }
+        .warning {
+            color: #ffb900;
+        }
+    </style>
+</head>
+<body>
+    <h1>交互式图片管理功能测试</h1>
+    
+    <div class="feature-box">
+        <h2>新增功能概述</h2>
+        <p>我们已经为交互式图片插件添加了以下管理功能：</p>
+        <ul>
+            <li><strong>Shortcode显示</strong> - 在图片管理页面显示可用于嵌入的shortcode</li>
+            <li><strong>一键复制</strong> - 点击按钮即可复制shortcode到剪贴板</li>
+            <li><strong>预览功能</strong> - 在管理界面直接预览交互式图片效果</li>
+            <li><strong>交互测试</strong> - 在预览中测试区域点击和弹窗效果</li>
+        </ul>
+    </div>
+    
+    <div class="feature-box">
+        <h2>如何使用新功能</h2>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>创建交互式图片</strong> - 在WordPress后台创建一个新的"交互式图片"文章类型</div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <strong>设置特色图片</strong> - 在右侧"特色图片"区域设置要使用的图片</div>
+        
+        <div class="step">
+            <span class="step-number">3</span>
+            <strong>绘制交互区域</strong> - 在"交互式区域"元数据框中点击"添加区域"按钮，然后在图片上点击绘制多边形区域</div>
+        
+        <div class="step">
+            <span class="step-number">4</span>
+            <strong>关联文章内容</strong> - 为每个区域设置名称并关联要显示的文章</div>
+        
+        <div class="step">
+            <span class="step-number">5</span>
+            <strong>复制Shortcode</strong> - 在页面顶部找到"Shortcode使用方法"区域，点击"复制Shortcode"按钮</div>
+        
+        <div class="step">
+            <span class="step-number">6</span>
+            <strong>预览效果</strong> - 点击"预览交互式图片"按钮，在弹窗中预览效果并测试交互功能</div>
+    </div>
+    
+    <div class="feature-box">
+        <h2>Shortcode使用示例</h2>
+        <p>复制得到的shortcode可以嵌入到任何页面或文章中：</p>
+        <div class="code-box">[interactive_image id="123"]</div>
+        <p>或者指定自定义尺寸：</p>
+        <div class="code-box">[interactive_image id="123" width="100%" height="auto"]</div>
+    </div>
+    
+    <div class="feature-box">
+        <h2>故障排除</h2>
+        
+        <div class="warning">
+            <strong>问题：Shortcode不显示</strong><br>
+            <strong>解决方案：</strong> 确保已设置特色图片，并且文章已发布。如果仍然不显示，检查页面是否加载了jQuery和插件脚本。
+        </div>
+        
+        <div class="warning">
+            <strong>问题：预览功能无法工作</strong><br>
+            <strong>解决方案：</strong> 检查浏览器控制台是否有JavaScript错误。确保已正确设置特色图片并创建了至少一个交互区域。
+        </div>
+        
+        <div class="warning">
+            <strong>问题：复制Shortcode失败</strong><br>
+            <strong>解决方案：</strong> 某些浏览器可能限制剪贴板访问。可以手动选择并复制shortcode文本。
+        </div>
+    </div>
+    
+    <div class="success">
+        <h2>测试完成</h2>
+        <p>现在您可以登录WordPress后台，创建或编辑一个交互式图片文章，测试这些新功能。所有更改都已应用到插件文件中，包括：</p>
+        <ul>
+            <li>admin/class-iim-admin.php - 添加了shortcode显示和预览功能</li>
+            <li>assets/js/admin.js - 添加了复制和预览的JavaScript功能</li>
+        </ul>
+    </div>
+</body>
+</html>
